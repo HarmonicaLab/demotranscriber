@@ -262,6 +262,13 @@ footer b{color:var(--gold)}
 .ncard b{font-weight:800;font-style:italic;font-size:1.08rem;color:var(--text)}
 .ncard span{color:var(--muted);line-height:1.5;font-size:.95rem}
 .news .ctas{justify-content:center;margin-top:34px}
+
+header .acad-link{white-space:nowrap}
+@media (max-width:420px){.lang-sw{margin-right:6px}.lang-sw button{padding:6px 9px}}
+.lang-sw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line);margin-left:auto;margin-right:10px;flex:none}
+.lang-sw button{border:0;background:transparent;color:var(--muted);font-family:'Montserrat',sans-serif;font-weight:800;font-style:italic;font-size:.78rem;padding:7px 11px;border-radius:999px;cursor:pointer}
+.lang-sw button.on{background:var(--gold);color:#111}
+.lang-sw button:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -275,6 +282,7 @@ footer b{color:var(--gold)}
     <nav class="nav-links">
       <a href="#video">Video</a><a href="#funzioni">Funzioni</a><a href="#novita">Novità</a><a href="#come">Come funziona</a><a href="#faq">FAQ</a>
     </nav>
+    <div class="lang-sw" role="group" aria-label="Lingua / Language"><button type="button" data-l="it">IT</button><button type="button" data-l="en">EN</button></div>
     <a class="btn btn-gold acad-link" href="https://www.youtube.com/@HarmonicaLabBySimoneNobile/membership">Abbonati <small>all'Academy</small> ↗</a>
   </div>
 </header>
@@ -533,6 +541,9 @@ footer b{color:var(--gold)}
   var A=['12 tonalità','Riconoscimento in tempo reale','Modalità Auto','Bend 1 · 2 · 3 semitoni','Micro bend','Overblow','Overdraw','Accordi','Trillo','Ottava tongue block','2 fori','Nota lunga'];
   var B=['Tempo 25–200%','Intonazione ±12','Loop A-B','Tonalità del brano','Armonica consigliata','Registrazione sul brano','Sincronizza','Export PDF','Sessioni salvate','Tema Notte','Italiano · English','Nessuna installazione'];
   function fill(id,arr){var el=document.getElementById(id),h='';for(var r=0;r<2;r++)arr.forEach(function(x){h+='<span><i>✦</i>'+x+'</span>';});el.innerHTML=h;}
+  var A_EN=['12 keys','Real-time recognition','Auto mode','Bends 1 · 2 · 3 semitones','Micro bend','Overblow','Overdraw','Chords','Trill','Tongue-block octave','2 holes','Long note'];
+  var B_EN=['Tempo 25–200%','Pitch ±12','A-B loop','Key of the track','Suggested harmonica','Record over the track','Sync','PDF export','Saved sessions','Night theme','Italiano · English','Nothing to install'];
+  window.hlTicker=function(l){fill('t1',l==='en'?A_EN:A);fill('t2',l==='en'?B_EN:B);};
   fill('t1',A);fill('t2',B);
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // comparsa allo scroll
@@ -566,6 +577,35 @@ footer b{color:var(--gold)}
   var sb=document.getElementById('speedBtns');
   function setSpeed(b){sb.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});var s=parseFloat(b.dataset.s);dw.querySelectorAll('i').forEach(function(x){x.style.animationDuration=s+'s';});dw.querySelector('.head').style.animationDuration=(s*2.5)+'s';}
   sb.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSpeed(b);});setSpeed(sb.querySelector('.on'));
+})();
+</script>
+<script>
+/* IT / EN */
+(function(){
+  var EN=["Video", "Features", "What's new", "How it works", "FAQ", "Join <small>the Academy</small> ↗", "Harmonica Lab · <b>Tab Transcriber</b>", "<span>You play.</span><span class=\"gold\">It writes</span><span class=\"red\">the tab.</span>", "The Transcriber listens to your <b>diatonic harmonica</b>, recognises holes, bends and techniques and turns what you play into a <b>tab ready to print</b>. In the browser, on phone and computer.", "Unlock it with the Academy ↗", "Watch the video ↓", "Already a member? <a class=\"app-link\" href=\"#\">Open the Transcriber ↗</a>", "<i></i>Real-time recognition", "No app to install", "iPhone · Android · Computer", null, null, "octave", "trill", "See it in action", "A minute and a half.<br/><span class=\"gold\">The whole Transcriber.</span>", "01 · Recognition", "You play.<br/><span class=\"gold\">It listens.</span>", "Turn on the mic and play: the Transcriber recognises <b>note, hole and direction</b> in real time and tells you how in tune you are, in cents. In <b>Auto mode</b> the note goes into the tab by itself when you hold it for a second.", "In tune ±20 cents", "Auto mode", "Adjustable sensitivity", "Input level bar", "Micro bend on 5", "02 · The grid", "Every hole.<br/><span class=\"gold\">Every bend.</span>", "Every note on the harmonica, hole by hole, in Harmonica Lab colours: <b>blow notes in green, draw notes in gold</b>, 1, 2 and 3 semitone bends, overblows, overdraws and the micro bend. Tap a note and it goes into the tab. The grid follows <b>all 12 keys</b>.", "↑ blow", "↓ draw", "↓' 1 semitone", "↓'' 2 semitones", "↓''' 3 semitones", "Overblow · Overdraw", "☀ Light", "☾ Night", "03 · The tab", "Technique,<br/><span class=\"gold\">written down.</span>", "Not just single notes: <b>chords, 2-hole splits, trills, tongue-block octaves, long notes</b> and micro bends, with bar lines and line breaks. Wrong note? Tap it and <b>replace</b> it with the right one.", "Chord", "2 holes", "Trill", "Octave", "Long note", "Replace · Undo", "04 · The player", "Slow it down.<br/>Loop it.<br/><span class=\"gold\">Learn it.</span>", "Load a track and study it at your own pace: <b>tempo from 25% to 200%</b> without changing the pitch, <b>pitch ±12 semitones</b>, A-B loop on the hard part. The Transcriber detects the <b>key of the track</b> and tells you which harmonica to use.", "Key of the track", "Suggested harmonica", "Zoomable waveform", "MP3 · WAV · M4A", "05 · Recording", "Record yourself<br/><span class=\"gold\">over the track.</span>", "Play along and record <b>harmonica and backing in one track</b>. The <b>Sync</b> slider puts the harmonica back in time, even with Bluetooth headphones. Then listen back, name your recording and download it.", "«Listening back is the fastest way to improve.»<small>— The Harmonica Lab method</small>", "06 · Export", "From your phone<br/><span class=\"gold\">to the music stand.</span>", "Export the tab as a <b>PDF</b> with logo, colours and legend, or copy it as text to paste anywhere. Your <b>saved sessions</b> are waiting for you next time you open the Transcriber.", "Colour PDF", "Copy text", "Saved sessions", "Italiano · English", "harmonicas: all 12 keys, Low F and natural D minor", "track speed, without changing the pitch", "semitones to bring the track into your key", "apps to install: it opens in the browser", "What's new", "It grows with <span class=\"gold\">the players.</span>", "Tracks from YouTube", "Paste a video link, slow it down, loop A-B and set the volume. And the HL Backing Track playlist is one click away.", "Scales in 1st, 2nd and 3rd position", "Blues, pentatonic, major, minor and mixolydian highlighted on the grid, cross harp included.", "TB, octaves, trills, chords", "Every Harmonica Lab mark, tongue block included, goes into the tab with one tap.", "Grid and track always in view", "Pin the note grid and the track player while you write: no more scrolling up and down.", "Tuning fork", "Tap a note on the grid and hear it, to pitch your bends.", "Natural D minor too", "Besides the 12 keys and Low F, the Natural Minor harmonica in D with its own grid.", "Open the Backing Track playlist ↗", "How it works", "Three steps.<br/><span class=\"gold\">Zero effort.</span>", "Open the page, pick your harmonica and play. The Transcriber does the rest.", "Pick the key", "Choose the key of your harmonica. The grid, the note names and the recognition adapt straight away.", "Play or tap", "Turn on the mic and play, in Auto mode too, or tap the notes on the grid. Add chords, trills, octaves and long notes.", "Export and practise", "Save the session, export the PDF, record yourself over the track and listen back. Ready for the next lesson.", "Who it's for", "Made for people who<br/><span class=\"gold\">really play.</span>", "Students", "Transcribe the songs you are learning and check your bends are in tune while you play.", "Bends and micro bends you can see", "Tracks slowed down and looped", "Recordings to listen back to", "Teachers", "Prepare clear tabs for your lessons, with the techniques written in and a PDF to send to your students.", "PDF with logo and legend", "Techniques: trills, octaves, chords", "Saved sessions for each lesson", "Creators", "Show the tabs in your videos cleanly and consistently, in light or Night theme.", "Harmonica Lab look", "Text ready to copy", "Italian and English", "Privacy", "Everything stays<br/>on your device.", "The Transcriber works <b>inside your browser</b>. The microphone sound, the tracks you load and your recordings <b>are not uploaded to the internet</b>.", "<b>Microphone</b><span>The sound is analysed in real time and is not saved anywhere.</span>", "<b>Tracks</b><span>The audio file opens on your device: slow it down, change key and loop it without uploading it.</span>", "<b>Recordings</b><span>They stay on the page until you close it. You download them whenever you like.</span>", "FAQ", "The answers<br/><span class=\"gold\">you are looking for.</span>", "Do I need to install anything?", "No. The Transcriber opens in the browser, on phone, tablet and computer. The first time, the browser asks permission to use the microphone.", "Which harmonicas does it work with?", "With the 10-hole diatonic harmonica in standard (Richter) tuning, in all 12 keys plus Low F, and with the Natural Minor harmonica in D.", "How do I unlock it?", "The Transcriber is included in the <b>HL Academy</b> and <b>HL Blues Academy</b> memberships of the Harmonica Lab YouTube channel, together with members-only lessons and the PDF guides \"First steps on blues harmonica\" and \"Tongue Block Masterclass\".", "Does it work on iPhone?", "Yes, in Safari or Chrome. Recognition uses the phone's microphone; to record yourself over a track we recommend headphones.", "Does it recognise bends, overblows and micro bends?", "The microphone recognises notes, bends and the micro bend on 5 draw. Overblows and overdraws, chords, trills, octaves and long notes are added from the grid and the tab buttons.", "Where do my recordings go?", "They stay on the page until you close or reload it. You can name each one and download it to your device.", "Can I use the Transcriber in English?", "Yes: at the top you'll find the IT / EN button, and the PDF also comes out in the language you chose.", "Your next tab.<br/><span class=\"gold\">While you play.</span>", "The Transcriber is included in the HL Academy and HL Blues Academy memberships, together with members-only lessons and the PDF guides.", "Join the Academy ↗", "Already a member? Open the Transcriber ↗", "© 2026 <b>HarmonicaLab</b> — All rights reserved. By Simone Nobile.", null];
+  var SEL=".nav-links a, header .acad-link, .eyebrow, h1, h2, h3, .lead, .member, .pill, .tags span, .float small, .ctas a, .theme-switch button, .stat span, .ncard b, .ncard span, .step p, .card p, .card li, .plist p, .quote, summary, details p, footer span";
+  var els=[].slice.call(document.querySelectorAll(SEL)),IT=els.map(function(e){return e.innerHTML;});
+  var META={it:{title:document.title,desc:(document.querySelector('meta[name=description]')||{}).content},
+            en:{title:'Harmonica Lab Tab Transcriber',desc:'You play the harmonica, the Tab Transcriber writes the tab: holes, bends, trills, octaves and chords recognised in real time. With a player to slow tracks down, recording and PDF export.'}};
+  function links(){
+    document.querySelectorAll('.app-link').forEach(function(a){a.href=window.TRANSCRIBER_URL||'#';a.target='_blank';a.rel='noopener';});
+    document.querySelectorAll('.acad-link').forEach(function(a){a.href=window.ACADEMY_URL||a.href;a.target='_blank';a.rel='noopener';});
+  }
+  function setLang(l){
+    if(els.length!==EN.length){l='it';}
+    els.forEach(function(e,i){var v=(l==='en'&&EN[i]!=null)?EN[i]:IT[i];if(e.innerHTML!==v)e.innerHTML=v;});
+    document.documentElement.lang=l;document.title=META[l].title;var md=document.querySelector('meta[name=description]');if(md&&META[l].desc)md.content=META[l].desc;
+    var vp=document.getElementById('trPlay');if(vp)vp.setAttribute('aria-label',l==='en'?'Watch the Tab Transcriber video':'Guarda il video del Tab Transcriber');
+    document.querySelectorAll('.lang-sw button').forEach(function(b){var on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
+    if(window.hlTicker)window.hlTicker(l);
+    links();
+    try{localStorage.setItem('hl_demo_lang',l);}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('hl_demo_lang');}catch(e){}
+  var q=(location.search.match(/[?&]lang=(it|en)/)||[])[1];
+  var start=q||saved||((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');
+  document.querySelectorAll('.lang-sw button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l);});});
+  setLang(start);
 })();
 </script>
 </body>
